@@ -499,3 +499,66 @@ body {
   padding-right: 15px;
   display: inline-block;
 }
+
+
+/* =========================================================
+   Map-first responsive layout for receiver detections
+   Desktop keeps the existing 4/8 sidebar layout. On narrow
+   screens, place the map/content first and detections below.
+   ========================================================= */
+@media (max-width: 767px) {
+  .rcvr-detections-layout > .row {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .rcvr-detections-layout > .row > .col-sm-8 {
+    order: 1;
+    width: 100%;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .rcvr-detections-layout > .row > .col-sm-4 {
+    order: 2;
+    width: 100%;
+    padding-left: 8px;
+    padding-right: 8px;
+    margin-top: 14px;
+  }
+
+  .rcvr-detections-layout .leaflet-container {
+    height: 62vh !important;
+    min-height: 320px;
+    max-height: 620px;
+  }
+
+  .rcvr-detections-layout .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .rcvr-detections-layout .nav-tabs > li {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .rcvr-detections-layout .nav-tabs > li > a {
+    padding: 10px 8px;
+    font-size: 14px;
+  }
+
+  .rcvr-detections-layout .dataTables_wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .rcvr-detections-layout .dataTables_scrollBody {
+    max-height: 38vh !important;
+  }
+
+  .rcvr-detections-layout .btn {
+    min-height: 40px;
+    margin-bottom: 4px;
+  }
+}
