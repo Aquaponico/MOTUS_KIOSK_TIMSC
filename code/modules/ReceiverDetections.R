@@ -103,6 +103,22 @@ div(
                 
                 tabsetPanel(type = "tabs",
                             id = "detectedtaginfotabset",  # Add an ID for the sub-tabsetPanel
+                                tabPanel(title=i18n$t("ui_RCVR_detections_leaflet_tab_label"),  
+                                    value="tagflightmaptab",
+                                     helpText(i18n$t("ui_RCVR_detections_leaflet_tab_helptext")),
+                                     actionButton( ns("fly"),    label = i18n$t("ui_RCVR_fly_button_caption")),
+                                     actionButton( ns("stop"),   label = i18n$t("ui_RCVR_stop_button_caption")),
+                                     actionButton( ns("pause"),  label = i18n$t("ui_RCVR_pause_button_caption")),
+                                     actionButton( ns("resume"), label = i18n$t("ui_RCVR_resume_button_caption")),
+                                     
+                                     #vsn4.x #leafletOutput(ns("leaflet_map"), width = "100%", height="100%")
+                                     # Height as percentage does not work, because the dashboardBody
+                                     # has undefined height. But relative to the whole document is okay. 
+                                     #leafletOutput(ns('leaflet_map'), width = "100%", height="65vh")
+                                    leafletOutput(ns('leaflet_map'), width = "100%", height="675px")
+                                     
+                            ),
+                            
                            tabPanel(title=i18n$t("ui_RCVR_detections_details_tab_label"), 
                                      value="tagdetailstab",
                                      helpText(i18n$t("ui_RCVR_detections_details_tab_helptext")),
@@ -126,22 +142,6 @@ div(
                             #NOTE: vh = viewport height
                             
                             #tabPanel(i18n$t("ui_RCVR_detections_leaflet_tab_label"), 
-                                tabPanel(title=i18n$t("ui_RCVR_detections_leaflet_tab_label"),  
-                                    value="tagflightmaptab",
-                                     helpText(i18n$t("ui_RCVR_detections_leaflet_tab_helptext")),
-                                     actionButton( ns("fly"),    label = i18n$t("ui_RCVR_fly_button_caption")),
-                                     actionButton( ns("stop"),   label = i18n$t("ui_RCVR_stop_button_caption")),
-                                     actionButton( ns("pause"),  label = i18n$t("ui_RCVR_pause_button_caption")),
-                                     actionButton( ns("resume"), label = i18n$t("ui_RCVR_resume_button_caption")),
-                                     
-                                     #vsn4.x #leafletOutput(ns("leaflet_map"), width = "100%", height="100%")
-                                     # Height as percentage does not work, because the dashboardBody
-                                     # has undefined height. But relative to the whole document is okay. 
-                                     #leafletOutput(ns('leaflet_map'), width = "100%", height="65vh")
-                                    leafletOutput(ns('leaflet_map'), width = "100%", height="675px")
-                                     
-                            ),
-                            
                             # enable this for the species tab
                             if(config.EnableSpeciesInfoTab) {
                               tabPanel( i18n$t("ui_RCVR_detections_species_tab_label"), 
